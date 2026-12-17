@@ -68,6 +68,12 @@ Join our [Discord community](https://discord.gg/BE9by2a2FF)
 - Restore SPIFFS
 </details>
 
+## M5 Cardputer ADV: My Store
+
+The `m5stack-cardputer` build keeps the existing `OTA List` for M5Stack firmware and adds a separate `My Store` catalog. Catalog metadata lives in [`catalog/cardputer-adv-apps.json`](catalog/cardputer-adv-apps.json); app images are downloaded from the HTTPS URLs listed there. See [`docs/MY-STORE.md`](docs/MY-STORE.md) for the publishing format and steps.
+
+The source and catalog in this repository are public. Any firmware images linked from the catalog must also be treated as publicly downloadable. Do not publish credentials or private application binaries here.
+
 <details>
   <summary><h3>PMan - Partition Manager</h3></summary>
 - View current partition scheme

@@ -703,9 +703,17 @@ bool openCustomCatalog() {
     }
 
     JsonArray apps = catalog["apps"].as<JsonArray>();
-    if (apps.isNull() || apps.size() == 0) {
-        displayError("Catalog is empty");
+    if (apps.isNull()) {
+        displayError("Catalog format invalid");
         return false;
+    }
+
+    if (apps.size() == 0) {
+        options.clear();
+        options.push_back({"No apps published yet", []() {}});
+        options.push_back({"Back", []() {}});
+        loopOptions(options);
+        return true;
     }
 
     options.clear();
