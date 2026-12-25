@@ -1,3 +1,46 @@
+# ESP32 Launcher · ES3C28P
+
+**Customized Launcher firmware for the LCDWiki ES3C28P 2.8-inch capacitive ESP32-S3 touchscreen.**
+
+This project adds ES3C28P-specific board support, pin assignments and drivers to the upstream [Launcher](https://github.com/bmorcelli/Launcher) project by **bmorcelli and the Launcher contributors**. The original project documentation, credits, community resources, and release history are retained below.
+
+## Board at a glance
+
+| Hardware | ES3C28P |
+| --- | --- |
+| Processor | ESP32-S3 dual-core LX7, up to 240 MHz |
+| Memory | 16 MB flash / 8 MB PSRAM |
+| Display | 2.8-inch, 240 × 320 IPS TFT with ILI9341V |
+| Touch | FT6336G capacitive touchscreen (I²C) |
+| Storage | microSD (SDMMC) |
+| Logic | 3.3 V; USB-C power input is 5 V |
+
+**Target only the ES3C28P capacitive board, not the ES3N28P non-touch variant.** These specifications come from the [manufacturer's documentation](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display), not from validation of every firmware feature on physical hardware.
+
+## Documentation and board files
+
+| Resource | Purpose |
+| --- | --- |
+| [ES3C28P board reference (private)](https://github.com/TeslaDeathStar/ESP32-ES3C28P-Board-Reference) | Interactive, offline-capable board guide; available to authorized repository users |
+| [Manufacturer's full schematic](https://www.lcdwiki.com/res/ES3C28P/2.8inch_ESP32-S3_Display_Schematic.pdf) | Original circuit sheet, 2025-06-11 |
+| [Manufacturer mechanical drawing](https://www.lcdwiki.com/res/ES3C28P/ES3C28P_Size.pdf) | Board dimensions and connector locations |
+| [Board build configuration](boards/es3c28p/platformio.ini) | Display, touch and SD settings |
+| [Board interface](boards/es3c28p/interface.cpp) | ES3C28P touchscreen/display integration |
+| [Board pin definitions](boards/pinouts/es3c28p.h) | Firmware-specific pin names |
+
+### Verification status
+
+A documentation-only cross-check of the configuration against the official schematic identified two items for hardware verification before relying on them:
+
+- **UART:** manufacturer schematic identifies MCU TX = GPIO43, RX = GPIO44. The existing header names these the other way around.
+- **Audio:** schematic identifies MCU I²S input = GPIO6 (capture), output = GPIO8 (playback); existing companion notes describe the opposite direction.
+
+These are source discrepancies, not hardware test results; firmware was not changed, built or flashed during this review. Use 3.3 V logic only, check connector pin numbering on the actual PCB, and do not install an upstream binary intended for a different board. The installation instructions below are historical upstream guidance and not proof of ES3C28P binary compatibility.
+
+---
+
+## Original Launcher documentation
+
 # Launcher
 Application launcher for M5Stack, Lilygo, CYD, Marauder, and ESP32 devices.
 
